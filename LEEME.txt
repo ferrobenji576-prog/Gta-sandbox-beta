@@ -1,0 +1,28 @@
+DEMO PISO MUSGO 80x80 m - primera persona
+
+Archivos:
+  main.c      codigo fuente
+  Makefile    compilacion
+  suelo.png   textura 512x512 (convertida desde 1000025943.jpg)
+
+Compilar (con ps2sdk y PS2SDK configurado):
+  make clean
+  make
+
+Probar:
+  PCSX2: cargar demo.elf. Ruta de textura: host:suelo.png
+  Hardware: copiar demo.elf y suelo.png a USB/memory card (FAT32),
+            y cambiar en main.c "host:suelo.png" por "mass:/suelo.png".
+
+Controles:
+  Stick izquierdo: caminar
+  Stick derecho: mirar
+  X: saltar
+  R1: correr
+
+Ajustes utiles (main.c):
+  FLOOR_HALF  tamano del piso (40 = 80x80 m)
+  TILE_M      cada cuanto se repite la textura (metros)
+  SUB         subdivisiones por tile (mas = menos distorsion, mas costo)
+  MAX_WALK / MAX_RUN  velocidades
+  JUMP_V / GRAVITY    salto
