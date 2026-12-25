@@ -1,0 +1,28 @@
+name: Compilar demo PS2
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ps2dev/ps2sdk:latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Compilar
+        run: |
+          make clean
+          make
+
+      - name: Subir ELF y textura
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-ps2
+          path: |
+            demo.elf
+            suelo.png
